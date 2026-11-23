@@ -1,0 +1,9 @@
+{
+  "name": "contest-reminder",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/main.mjs",
+    "test": "node --test server/test/*.test.mjs"
+  }
+}
