@@ -20,6 +20,9 @@ final class ReminderModel {
     }
 
     private(set) var feed: ContestSchedule?
+    private let registrations = Dictionary(uniqueKeysWithValues: Platform.allCases.map {
+        ($0, PlatformRegistration(platform: $0))
+    })
     private(set) var isRefreshing = false
     private(set) var scheduleError = false
     private(set) var reminderStatus = "已关闭"
@@ -50,7 +53,32 @@ final class ReminderModel {
     }
 
     func refresh() async {
-        guard let endpoint, !isRefreshing else { return }
+        guard !isRefreshing else { return }
+        if let endpoint { await refreshSchedule(from: endpoint) }
+        await refreshRegistrations()
+    }
+
+    func registration(for platform: Platform) -> PlatformRegistration {
+        registrations[platform]!
+    }
+
+    func isRegistered(_ contest: Contest) -> Bool {
+        registration(for: contest.platform).registeredContestIDs.contains(contest.id)
+    }
+
+    func refreshRegistration(for platform: Platform) async {
+        await registration(for: platform).refresh(contests: feed?.contests ?? [])
+    }
+
+    private func refreshRegistrations() async {
+        await withTaskGroup(of: Void.self) { group in
+            for platform in Platform.allCases {
+                group.addTask { await self.refreshRegistration(for: platform) }
+            }
+        }
+    }
+
+    private func refreshSchedule(from endpoint: URL) async {
         isRefreshing = true
         scheduleError = false
         defer { isRefreshing = false }
@@ -131,6 +159,7 @@ final class ReminderModel {
         scheduleError = false
         permission = await center.notificationSettings().authorizationStatus
         registerIfNeeded()
+        await refreshRegistrations()
     }
 
     private func cache(_ schedule: ContestSchedule, for endpoint: URL) {

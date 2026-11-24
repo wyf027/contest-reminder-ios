@@ -33,6 +33,8 @@ let greenAccent = Color(light: 0x185B48, dark: 0x89E0BE)
 private let weekendInk = Color(light: 0x963D28, dark: 0xFFAD96)
 private let weekendFill = Color(light: 0xFCF3EF, dark: 0x362925)
 private let contestDayFill = Color(light: 0xDDF1E9, dark: 0x28473E)
+private let registeredContestFill = Color(light: 0xE8F5EE, dark: 0x243A32)
+private let registrationBadgeFill = Color(light: 0xD0EADD, dark: 0x335549)
 private let chinese = Locale(identifier: "zh_CN")
 private let platformFilters: [Platform?] = [nil] + Platform.allCases.map(Optional.some)
 
@@ -63,6 +65,7 @@ struct ScheduleView: View {
     @State private var visibleMonthOffset: Int? = 0
     @State private var agendaRange = AgendaRange.week
     @State private var showDateSchedule = false
+    @State private var loginPlatform: Platform?
 
     private var calendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)
@@ -128,6 +131,13 @@ struct ScheduleView: View {
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showSettings) {
                 ReminderSettingsView(model: model)
+            }
+            .sheet(item: $loginPlatform) { platform in
+                PlatformLoginView(registration: model.registration(for: platform))
+                    .onDisappear {
+                        model.registration(for: platform).finishLogin()
+                        Task { await model.refreshRegistration(for: platform) }
+                    }
             }
             .sheet(isPresented: $showDateSchedule) {
                 NavigationStack {
@@ -283,8 +293,38 @@ struct ScheduleView: View {
         return VStack(alignment: .leading, spacing: 18) {
             monthCalendar(contestsByDay, page: page)
             status(for: platform)
+            if let platform { registrationAccount(for: platform) }
             upcomingAgenda(contestsByDay)
         }
+    }
+
+    private func registrationAccount(for platform: Platform) -> some View {
+        let account = model.registration(for: platform)
+        return HStack {
+            if account.status == .signedIn {
+                Menu {
+                    Button("立即同步") { Task { await model.refreshRegistration(for: platform) } }
+                    Button("退出" + platform.name, role: .destructive) { Task { await account.disconnect() } }
+                } label: {
+                    Label(platform.name + "已登录", systemImage: "person.crop.circle.badge.checkmark")
+                }
+            } else {
+                Button {
+                    account.beginLogin()
+                    loginPlatform = platform
+                } label: {
+                    Label((account.status == .unavailable ? "重新连接" : "登录") + platform.name,
+                          systemImage: "person.crop.circle")
+                }
+                .accessibilityIdentifier("platformLogin." + platform.rawValue)
+            }
+            if account.isSyncing {
+                ProgressView().accessibilityLabel("正在同步报名")
+            }
+        }
+        .font(.subheadline.weight(.semibold))
+        .buttonStyle(.bordered)
+        .disabled(account.isSyncing)
     }
 
     private func upcomingAgenda(_ contestsByDay: [Date: [Contest]]) -> some View {
@@ -463,6 +503,7 @@ struct ScheduleView: View {
         let weekend = weekday == 1 || weekday == 7
         let platforms = Set(contests.map(\.platform))
         let hasContests = !platforms.isEmpty
+        let hasRegistration = contests.contains(where: model.isRegistered)
         let dateColor = weekend ? weekendInk : ink
         let background = hasContests ? contestDayFill : weekend ? weekendFill : .clear
 
@@ -499,11 +540,22 @@ struct ScheduleView: View {
                     }
                     .padding(2)
             }
+            .overlay(alignment: .topTrailing) {
+                if hasRegistration {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(greenAccent)
+                        .padding(.top, 5)
+                        .padding(.trailing, 6)
+                        .accessibilityHidden(true)
+                }
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(date.formatted(.dateTime.month().day().weekday(.wide).locale(chinese)))
-        .accessibilityValue(contests.isEmpty ? "无比赛" : "\(contests.count) 场比赛")
+        .accessibilityValue(contests.isEmpty ? "无比赛" :
+            (hasRegistration ? "有已报名比赛，" : "") + "\(contests.count) 场比赛")
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("calendarDay.\(day)")
     }
@@ -526,13 +578,18 @@ struct ScheduleView: View {
     private func contestList(_ contests: [Contest]) -> some View {
         VStack(spacing: 0) {
             ForEach(contests) { event in
-                ContestRow(event: event)
+                ContestRow(event: event, isRegistered: model.isRegistered(event)) {
+                    ContestWebDetail(registration: model.registration(for: event.platform), url: event.url) {
+                        await model.refreshRegistration(for: event.platform)
+                    }
+                }
                 if event.id != contests.last?.id {
                     Divider().padding(.leading, 22)
                 }
             }
         }
-        .background(surface, in: RoundedRectangle(cornerRadius: 18))
+        .background(surface)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
     }
 
     private func emptySchedule(_ title: String) -> some View {
@@ -563,36 +620,51 @@ struct ScheduleView: View {
     }
 }
 
-private struct ContestRow: View {
+private struct ContestRow<Destination: View>: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let event: Contest
+    let isRegistered: Bool
+    @ViewBuilder let destination: () -> Destination
 
     var body: some View {
-        Link(destination: event.url) {
+        NavigationLink(destination: destination) {
             let layout = dynamicTypeSize.isAccessibilitySize
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
                 : AnyLayout(HStackLayout(alignment: .center, spacing: 15))
-            layout {
-                Text(event.start.formatted(.dateTime.hour().minute().locale(chinese)))
-                    .font(.system(.subheadline, design: .monospaced).weight(.semibold))
-                    .foregroundStyle(ink)
-                    .fixedSize()
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(event.title)
-                        .font(.subheadline.weight(.semibold))
+            HStack(alignment: isRegistered ? .top : .center, spacing: 12) {
+                layout {
+                    Text(event.start.formatted(.dateTime.hour().minute().locale(chinese)))
+                        .font(.system(.subheadline, design: .monospaced).weight(.semibold))
                         .foregroundStyle(ink)
-                    Text(event.scheduleLabel)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(event.platform.tint)
+                        .fixedSize()
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(event.title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(ink)
+                        Text(event.scheduleLabel)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(event.platform.tint)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "arrow.up.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
+                if isRegistered {
+                    Label("已报名", systemImage: "checkmark")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(greenAccent)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(registrationBadgeFill, in: Capsule())
+                        .fixedSize()
+                } else {
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
+            .background(isRegistered ? registeredContestFill : .clear)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
