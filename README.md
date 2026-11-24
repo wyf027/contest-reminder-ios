@@ -3,10 +3,10 @@
 </p>
 <h1 align="center">竞赛提醒 · Contest Reminder</h1>
 <p align="center">
-  <img src="https://img.shields.io/badge/iOS-17%2B-111827?logo=apple&amp;logoColor=white" alt="iOS 17 及以上">
-  <img src="https://img.shields.io/badge/UI-SwiftUI-226C59" alt="SwiftUI">
-  <img src="https://img.shields.io/badge/Server-Node.js-339933?logo=nodedotjs&amp;logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/Version-1.0-226C59" alt="版本 1.0">
+  <img src="docs/images/badges/ios.svg" alt="iOS 17 及以上">
+  <img src="docs/images/badges/swiftui.svg" alt="SwiftUI">
+  <img src="docs/images/badges/nodejs.svg" alt="Node.js">
+  <img src="docs/images/badges/version.svg" alt="版本 1.0">
 </p>
 <p align="center">
   <a href="#页面预览">页面预览</a> · <a href="#功能">功能</a> · <a href="#快速开始">快速开始</a> · <a href="#部署开赛推送">部署开赛推送</a> · <a href="#开发与验证">开发与验证</a>
