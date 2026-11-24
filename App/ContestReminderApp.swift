@@ -12,6 +12,7 @@ final class PushEvents {
 struct PushSelection: Identifiable, Equatable {
     let id = UUID()
     let contestID: String
+    let platform: Platform
     let url: URL
 }
 
@@ -58,7 +59,7 @@ final class PushDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCen
                   let tag = contestID.split(separator: ":").first,
                   let platform = Platform(rawValue: String(tag)),
                   let url = URL(string: address), platform.matches(url) else { return }
-            events.selection = PushSelection(contestID: contestID, url: url)
+            events.selection = PushSelection(contestID: contestID, platform: platform, url: url)
         }
     }
 }
@@ -80,7 +81,7 @@ struct ContestReminderApp: App {
                     get: { delegate.events.selection },
                     set: { delegate.events.selection = $0 }
                 )) { selection in
-                    NotificationDestination(selection: selection, feed: model.feed)
+                    NotificationDestination(selection: selection, model: model)
                 }
                 .task(id: scenePhase) {
                     if scenePhase == .active { await model.foreground() }
@@ -92,19 +93,23 @@ struct ContestReminderApp: App {
 private struct NotificationDestination: View {
     @Environment(\.dismiss) private var dismiss
     let selection: PushSelection
-    let feed: ContestSchedule?
+    let model: ReminderModel
 
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 24) {
-                if let contest = feed?.contests.first(where: { $0.id == selection.contestID }) {
+                if let contest = model.feed?.contests.first(where: { $0.id == selection.contestID }) {
                     Text(contest.title)
                         .font(.title.bold())
                     Text(contest.start.formatted(.dateTime.month().day().hour().minute().locale(Locale(identifier: "zh_CN"))))
                         .foregroundStyle(.secondary)
                 }
-                Link(destination: selection.url) {
-                    Label("打开比赛官网", systemImage: "arrow.up.right")
+                NavigationLink {
+                    ContestWebDetail(registration: model.registration(for: selection.platform), url: selection.url) {
+                        await model.refreshRegistration(for: selection.platform)
+                    }
+                } label: {
+                    Label("打开比赛详情", systemImage: "chevron.right")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)

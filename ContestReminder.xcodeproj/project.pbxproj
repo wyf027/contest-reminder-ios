@@ -11,6 +11,8 @@
 		0E765FB26744FC821703D50D /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D91DA77940F4169BD5E059 /* ScheduleView.swift */; };
 		51A5045864BEEF2C8F1FF588 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C19D8A0A49D0F4F5F52AD654 /* Assets.xcassets */; };
 		58334C12A056FF05E2765228 /* ReminderSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2773DC8844F3B21698036D /* ReminderSettingsView.swift */; };
+		73A213BBF62B3DD869318C55 /* PlatformRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF4B1E4596C8D2F6C434227 /* PlatformRegistration.swift */; };
+		9EEE33FFCF1F5CC42E8AF786 /* ContestWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7638DE1306B94A3E03104E0C /* ContestWebView.swift */; };
 		D406F4C3EF6ACE67716DFA68 /* ContestReminderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D2627B5E4FF775C4CE0928 /* ContestReminderApp.swift */; };
 		DFC553CDFDFE223D51F51674 /* ContestAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41E9A43C59FB70C01945D21F /* ContestAPI.swift */; };
 		FE26D14A3CAACC0B9D3CB72A /* ContestReminderUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0137AC7F38E5D7506C0F92F1 /* ContestReminderUITests.swift */; };
@@ -33,10 +35,12 @@
 		41E9A43C59FB70C01945D21F /* ContestAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContestAPI.swift; sourceTree = "<group>"; };
 		43E15FFBA0C28AAB3A86DB8F /* ContestReminder.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ContestReminder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		64D91DA77940F4169BD5E059 /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleView.swift; sourceTree = "<group>"; };
+		7638DE1306B94A3E03104E0C /* ContestWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContestWebView.swift; sourceTree = "<group>"; };
 		C19D8A0A49D0F4F5F52AD654 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C56B9A0DBF983BB10A79FEC7 /* ReminderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderModel.swift; sourceTree = "<group>"; };
 		D26044893825E80027F55FA7 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		DF2773DC8844F3B21698036D /* ReminderSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderSettingsView.swift; sourceTree = "<group>"; };
+		EDF4B1E4596C8D2F6C434227 /* PlatformRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformRegistration.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -55,6 +59,8 @@
 				C19D8A0A49D0F4F5F52AD654 /* Assets.xcassets */,
 				41E9A43C59FB70C01945D21F /* ContestAPI.swift */,
 				08D2627B5E4FF775C4CE0928 /* ContestReminderApp.swift */,
+				7638DE1306B94A3E03104E0C /* ContestWebView.swift */,
+				EDF4B1E4596C8D2F6C434227 /* PlatformRegistration.swift */,
 				C56B9A0DBF983BB10A79FEC7 /* ReminderModel.swift */,
 				DF2773DC8844F3B21698036D /* ReminderSettingsView.swift */,
 				64D91DA77940F4169BD5E059 /* ScheduleView.swift */,
@@ -185,6 +191,8 @@
 			files = (
 				DFC553CDFDFE223D51F51674 /* ContestAPI.swift in Sources */,
 				D406F4C3EF6ACE67716DFA68 /* ContestReminderApp.swift in Sources */,
+				9EEE33FFCF1F5CC42E8AF786 /* ContestWebView.swift in Sources */,
+				73A213BBF62B3DD869318C55 /* PlatformRegistration.swift in Sources */,
 				079F1010085656753772D6A7 /* ReminderModel.swift in Sources */,
 				58334C12A056FF05E2765228 /* ReminderSettingsView.swift in Sources */,
 				0E765FB26744FC821703D50D /* ScheduleView.swift in Sources */,
