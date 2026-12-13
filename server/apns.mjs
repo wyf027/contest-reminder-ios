@@ -4,7 +4,7 @@ import { connect } from 'node:http2';
 
 const names = {
   leetcode: '力扣', codeforces: 'Codeforces', atcoder: 'AtCoder', nowcoder: '牛客',
-  luogu: '洛谷',
+  luogu: '洛谷', cses: 'CSES',
 };
 
 export function createProviderToken(keyID, teamID, privateKey, timestamp) {

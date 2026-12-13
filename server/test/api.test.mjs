@@ -26,13 +26,13 @@ test('registering and disabling a device requires its bearer key', async t => {
   });
   const token = 'b'.repeat(64);
   const installation = 'a'.repeat(64);
-  const settings = { token, platforms: ['leetcode', 'luogu', 'acwing'], leadMinutes: 15 };
+  const settings = { token, platforms: ['leetcode', 'cses', 'luogu', 'acwing'], leadMinutes: 15 };
   assert.equal((await put(settings, 'guessed')).status, 401);
   assert.equal((await put({ ...settings, platforms: ['no-such-platform'] }, installation)).status, 400);
   assert.equal((await put(settings, installation)).status, 204);
   const installationHash = createHash('sha256').update(installation).digest('hex');
   const saved = store.db.prepare('SELECT platforms FROM subscriptions WHERE installation = ?').get(installationHash);
-  assert.deepEqual(JSON.parse(saved.platforms), ['leetcode', 'luogu']);
+  assert.deepEqual(JSON.parse(saved.platforms), ['leetcode', 'cses', 'luogu']);
   assert.equal((await put(settings, 'c'.repeat(64))).status, 409);
   assert.equal((await put({ token: null, platforms: [], leadMinutes: 15 }, installation)).status, 204);
   assert.equal((await put(settings, 'c'.repeat(64))).status, 204);

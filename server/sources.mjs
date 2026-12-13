@@ -1,5 +1,5 @@
 export const originalPlatforms = ['leetcode', 'codeforces', 'atcoder', 'nowcoder'];
-export const platforms = [...originalPlatforms, 'luogu'];
+export const platforms = [...originalPlatforms, 'luogu', 'cses'];
 
 function contest(platform, key, title, startsAt, endsAt, url) {
   if (!title?.trim() || !Number.isSafeInteger(startsAt) ||
@@ -170,7 +170,42 @@ export function parseLuogu(response, now) {
   };
 }
 
+export function parseCSESIndex(html) {
+  const entries = new Map();
+  for (const section of html.split(/<h2\b[^>]*>/i).slice(1)) {
+    const title = section.split(/<\/h2>/i)[0].replace(/<[^>]+>/g, '');
+    const id = section.match(/href=["']\/(\d+)\/list\/?["']/i)?.[1];
+    if (id) entries.set(id, { id, title: decodeEntities(title).trim(), url: 'https://cses.fi/' + id + '/list/' });
+  }
+  if (!entries.size) throw new Error('CSES contest list is unavailable');
+  return [...entries.values()];
+}
+
+export function parseCSESContest({ id, title, url }, html) {
+  // The countdown uses Unix seconds, independent of Helsinki daylight saving time.
+  const start = Number(html.match(/\bvar\s+contest_start\s*=\s*(\d+)\s*;/)?.[1]);
+  const end = Number(html.match(/\bvar\s+contest_end\s*=\s*(\d+)\s*;/)?.[1]);
+  return { ...contest('cses', id, title, start, end, url),
+    registration: { feeRequired: null, eligibility: 'check' } };
+}
+
 export const feeds = {
+  async cses(now = new Date()) {
+    const index = await fetchSource('https://cses.fi/contests/');
+    const entries = parseCSESIndex(await index.text());
+    const upcoming = [];
+    // The official list is newest first. Stop after two past events to avoid crawling the archive.
+    let past = 0;
+    for (const entry of entries) {
+      const response = await fetchSource(entry.url);
+      const event = parseCSESContest(entry, await response.text());
+      if (event.startsAt > now.getTime() / 1000) {
+        upcoming.push(event);
+        past = 0;
+      } else if (++past === 2) break;
+    }
+    return upcoming;
+  },
   async leetcode() {
     const response = await fetchSource('https://leetcode.cn/graphql/', {
       method: 'POST',

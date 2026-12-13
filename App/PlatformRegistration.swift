@@ -10,6 +10,7 @@ extension Platform {
         case .codeforces: URL(string: "https://codeforces.com")!
         case .atcoder: URL(string: "https://atcoder.jp")!
         case .nowcoder: URL(string: "https://ac.nowcoder.com")!
+        case .cses: URL(string: "https://cses.fi")!
         case .luogu: URL(string: "https://www.luogu.com.cn")!
         }
     }
@@ -20,6 +21,7 @@ extension Platform {
         case .codeforces: registrationOrigin.appending(path: "enter")
         case .atcoder: registrationOrigin.appending(path: "login")
         case .nowcoder: URL(string: "https://ac.nowcoder.com/login?callBack=%2Facm%2Fcontest%2Fvip-index")!
+        case .cses: registrationOrigin.appending(path: "login")
         case .luogu: registrationOrigin.appending(path: "auth/login")
         }
     }
@@ -40,6 +42,7 @@ extension Platform {
         case .leetcode: WKWebsiteDataStore(forIdentifier: UUID(uuidString: "98DEF197-B028-4D1D-9C37-48B4034CA507")!)
         case .codeforces: WKWebsiteDataStore(forIdentifier: UUID(uuidString: "4DA0460E-B821-4FBA-9A2F-5A176980A826")!)
         case .atcoder: WKWebsiteDataStore(forIdentifier: UUID(uuidString: "23F0462F-DF32-43E5-9DBA-654CDE29B710")!)
+        case .cses: WKWebsiteDataStore(forIdentifier: UUID(uuidString: "BB808829-57EC-49F2-880F-C4A78A266FCE")!)
         case .luogu: WKWebsiteDataStore(forIdentifier: UUID(uuidString: "C30C3CB8-2454-4D96-9CAF-8BB24A1D9DE7")!)
         }
     }
@@ -88,7 +91,7 @@ final class PlatformRegistration {
     }
 
     func refresh(contests: [Contest]) async {
-        guard !isSigningIn else { return }
+        guard platform != .cses, !isSigningIn else { return }
         syncTask?.cancel()
         let task = Task { await sync(contests: contests) }
         syncTask = task
@@ -312,7 +315,7 @@ private struct RegistrationClient: Sendable {
         case .nowcoder: request = URLRequest(url: origin.appending(path: "acm/contest/vip-index"))
         case .atcoder: request = URLRequest(url: origin.appending(path: "contests/"))
         case .luogu: request = URLRequest(url: origin.appending(path: "contest/list"))
-        case .codeforces: throw URLError(.unsupportedURL)
+        case .codeforces, .cses: throw URLError(.unsupportedURL)
         }
         let data = try await read(request)
         guard let signedIn = RegistrationEvidence.signedIn(platform, data: data)
@@ -328,7 +331,7 @@ private struct RegistrationClient: Sendable {
         case .leetcode: return origin.appending(path: "contest/api/info/\(slug)/")
         case .luogu: return origin.appending(path: "contest/\(slug)")
         case .atcoder: return origin.appending(path: "contests/\(slug)")
-        case .codeforces: return nil
+        case .codeforces, .cses: return nil
         }
     }
 
@@ -388,7 +391,7 @@ enum RegistrationEvidence {
             guard let page = try? JSONDecoder().decode(LuoguPage.self, from: data),
                   page.status == 200, page.template == "contest.list" else { return nil }
             return (page.user?.uid ?? 0) > 0
-        case .codeforces: return nil
+        case .codeforces, .cses: return nil
         }
     }
 
@@ -409,7 +412,7 @@ enum RegistrationEvidence {
             return joined & 1 != 0 // The official contest page uses bit 1 for JOINED.
         case .atcoder:
             return atCoderRegistration(in: String(decoding: data, as: UTF8.self), slug: slug)
-        case .codeforces:
+        case .codeforces, .cses:
             return nil
         }
     }

@@ -2,7 +2,7 @@ import Foundation
 import Security
 
 enum Platform: String, CaseIterable, Codable, Identifiable {
-    case leetcode, codeforces, atcoder, nowcoder, luogu
+    case leetcode, codeforces, atcoder, nowcoder, luogu, cses
 
     var id: String { rawValue }
 
@@ -13,6 +13,7 @@ enum Platform: String, CaseIterable, Codable, Identifiable {
         case .atcoder: "AtCoder"
         case .nowcoder: "牛客"
         case .luogu: "洛谷"
+        case .cses: "CSES"
         }
     }
 
@@ -23,6 +24,7 @@ enum Platform: String, CaseIterable, Codable, Identifiable {
         case .atcoder: "a.circle.fill"
         case .nowcoder: "terminal.fill"
         case .luogu: "diamond.fill"
+        case .cses: "c.circle.fill"
         }
     }
 
@@ -35,6 +37,8 @@ enum Platform: String, CaseIterable, Codable, Identifiable {
         case .codeforces: (host, path) = ("codeforces.com", "/contest/")
         case .atcoder: (host, path) = ("atcoder.jp", "/contests/")
         case .nowcoder: (host, path) = ("ac.nowcoder.com", "/acm/contest/")
+        case .cses:
+            return url.host == "cses.fi" && url.path.range(of: #"^/[0-9]+/list/?$"#, options: .regularExpression) != nil
         case .luogu: (host, path) = ("www.luogu.com.cn", "/contest/")
         }
         return url.host == host && url.path.hasPrefix(path)

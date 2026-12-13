@@ -82,20 +82,21 @@ final class ContestReminderUITests: XCTestCase {
         let y = left.screenPoint.y - origin.screenPoint.y
         let stripStart = origin.withOffset(CGVector(dx: app.frame.width * 0.39, dy: y))
         let stripEnd = origin.withOffset(CGVector(dx: app.frame.width * 0.84, dy: y))
-        for platform in ["leetcode", "codeforces", "atcoder", "nowcoder", "luogu"] {
+        for platform in ["leetcode", "codeforces", "atcoder", "nowcoder", "luogu", "cses"] {
             stripEnd.press(forDuration: 0.05, thenDragTo: stripStart)
             XCTAssertTrue(app.buttons["raceFilter." + platform].isSelected, platform)
             XCTAssertTrue(app.staticTexts["近期赛程"].exists, platform)
         }
         XCTAssertFalse(app.buttons["raceFilter.acwing"].exists)
         stripEnd.press(forDuration: 0.05, thenDragTo: stripStart)
-        XCTAssertTrue(app.buttons["raceFilter.luogu"].isSelected)
+        XCTAssertTrue(app.buttons["raceFilter.cses"].isSelected)
 
         let platformScreenshot = XCTAttachment(screenshot: app.screenshot())
         platformScreenshot.name = "Platform colors"
         platformScreenshot.lifetime = .keepAlways
         add(platformScreenshot)
 
+        stripStart.press(forDuration: 0.05, thenDragTo: stripEnd)
         XCTAssertTrue(app.buttons["raceFilter.nowcoder"].isHittable)
         app.buttons["raceFilter.nowcoder"].tap()
         let contestDays = app.buttons.matching(NSPredicate(
@@ -121,6 +122,7 @@ final class ContestReminderUITests: XCTestCase {
         XCTAssertTrue(app.switches["pushEnabled"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.switches["platform.leetcode"].exists)
         XCTAssertTrue(app.switches["platform.luogu"].exists)
+        XCTAssertTrue(app.switches["platform.cses"].exists)
         XCTAssertFalse(app.switches["platform.acwing"].exists)
         XCTAssertTrue(app.descendants(matching: .any)["leadTime"].firstMatch.exists)
         let enabled = app.switches["pushEnabled"]

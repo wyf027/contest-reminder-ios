@@ -7,6 +7,7 @@ extension Platform {
         case .codeforces: Color(light: 0x2E579F, dark: 0x98BBFF)
         case .atcoder: Color(light: 0x655284, dark: 0xC4ACE9)
         case .nowcoder: Color(light: 0x226C59, dark: 0x78DDB9)
+        case .cses: Color(light: 0x006F79, dark: 0x67D6DB)
         case .luogu: Color(light: 0xA1375B, dark: 0xFFA0BF)
         }
     }
@@ -293,7 +294,11 @@ struct ScheduleView: View {
         return VStack(alignment: .leading, spacing: 18) {
             monthCalendar(contestsByDay, page: page)
             status(for: platform)
-            if let platform { registrationAccount(for: platform) }
+            if platform == .cses {
+                Link("查看 CSES 官方赛程", destination: URL(string: "https://cses.fi/contests/")!)
+            } else if let platform {
+                registrationAccount(for: platform)
+            }
             upcomingAgenda(contestsByDay)
         }
     }
