@@ -1,15 +1,14 @@
+import BackgroundTasks
 import SwiftUI
 import UserNotifications
 
 @MainActor
 @Observable
-final class PushEvents {
-    var token: String?
-    var failureCount = 0
-    var selection: PushSelection?
+final class ReminderEvents {
+    var selection: ReminderSelection?
 }
 
-struct PushSelection: Identifiable, Equatable {
+struct ReminderSelection: Identifiable, Equatable {
     let id = UUID()
     let contestID: String
     let platform: Platform
@@ -17,8 +16,8 @@ struct PushSelection: Identifiable, Equatable {
 }
 
 @MainActor
-final class PushDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
-    let events = PushEvents()
+final class ReminderDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    let events = ReminderEvents()
 
     func application(
         _ application: UIApplication,
@@ -26,15 +25,6 @@ final class PushDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCen
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
         return true
-    }
-
-    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        events.token = deviceToken.map { String(format: "%02x", $0) }.joined()
-    }
-
-    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
-        events.token = nil
-        events.failureCount += 1
     }
 
     nonisolated func userNotificationCenter(
@@ -59,40 +49,55 @@ final class PushDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCen
                   let tag = contestID.split(separator: ":").first,
                   let platform = Platform(rawValue: String(tag)),
                   let url = URL(string: address), platform.matches(url) else { return }
-            events.selection = PushSelection(contestID: contestID, platform: platform, url: url)
+            events.selection = ReminderSelection(contestID: contestID, platform: platform, url: url)
         }
     }
 }
 
 @main
 struct ContestReminderApp: App {
-    @UIApplicationDelegateAdaptor(PushDelegate.self) private var delegate
+    @UIApplicationDelegateAdaptor(ReminderDelegate.self) private var delegate
     @Environment(\.scenePhase) private var scenePhase
     @State private var model = ReminderModel()
+
+    private static let refreshID = "com.wyf.contestreminder.refresh"
+
+    private static func scheduleRefresh() {
+        let request = BGAppRefreshTaskRequest(identifier: refreshID)
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 3600)
+        // iOS can decline requests when Background App Refresh is disabled.
+        try? BGTaskScheduler.shared.submit(request)
+    }
 
     var body: some Scene {
         WindowGroup {
             ScheduleView(model: model)
-                .onChange(of: delegate.events.token, initial: true) { _, token in
-                    if let token { model.didRegister(token: token) }
-                }
-                .onChange(of: delegate.events.failureCount) { _, _ in model.didFailRegistration() }
                 .sheet(item: Binding(
                     get: { delegate.events.selection },
                     set: { delegate.events.selection = $0 }
                 )) { selection in
                     NotificationDestination(selection: selection, model: model)
                 }
-                .task(id: scenePhase) {
-                    if scenePhase == .active { await model.foreground() }
-                }
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active {
+                // Permission prompts briefly deactivate the scene. Keep its refresh alive
+                // across that transition rather than canceling the first download.
+                Task { await model.foreground() }
+            } else if phase == .background {
+                Self.scheduleRefresh()
+            }
+        }
+        .backgroundTask(.appRefresh(Self.refreshID)) { [model] in
+            await Self.scheduleRefresh()
+            await model.refresh(background: true)
         }
     }
 }
 
 private struct NotificationDestination: View {
     @Environment(\.dismiss) private var dismiss
-    let selection: PushSelection
+    let selection: ReminderSelection
     let model: ReminderModel
 
     var body: some View {

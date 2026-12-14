@@ -8,7 +8,7 @@ settings:
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    CURRENT_PROJECT_VERSION: "4"
 targets:
   ContestReminder:
     type: application
@@ -22,9 +22,11 @@ targets:
       path: Configuration/Info.plist
       properties:
         CFBundleDisplayName: 竞赛提醒
-        ContestServerURL: $(CONTEST_SERVER_URL)
-        NSAppTransportSecurity:
-          NSAllowsLocalNetworking: true
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.wyf.contestreminder.refresh
+        UIBackgroundModes:
+          - fetch
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
@@ -34,20 +36,22 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-    entitlements:
-      path: Configuration/ContestReminder.entitlements
-      properties:
-        aps-environment: $(APNS_ENVIRONMENT)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.wyf.contestreminder
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-      configs:
-        Debug:
-          APNS_ENVIRONMENT: development
-        Release:
-          APNS_ENVIRONMENT: production
+  ContestReminderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: ContestReminder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wyf.contestreminder.tests
+        GENERATE_INFOPLIST_FILE: YES
   ContestReminderUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -64,7 +68,9 @@ schemes:
     build:
       targets:
         ContestReminder: all
+        ContestReminderTests: [test]
         ContestReminderUITests: [test]
     test:
       targets:
+        - ContestReminderTests
         - ContestReminderUITests

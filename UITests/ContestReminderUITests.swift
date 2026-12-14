@@ -1,31 +1,44 @@
 import XCTest
 
 final class ContestReminderUITests: XCTestCase {
+    // Each gesture starts at the same scroll position, independent of how far
+    // the outer agenda moved when the preceding gesture ended.
     @MainActor
-    func testLiveScheduleAndReminderSettings() {
+    func testMonthSwipes() {
+        let app = XCUIApplication()
+        for upwards in [true, false] {
+            app.launch()
+            let month = app.staticTexts["calendarMonth"]
+            XCTAssertTrue(month.waitForExistence(timeout: 45))
+            let originalMonth = month.label
+            let calendar = app.scrollViews["calendarMonths"]
+            if upwards { calendar.swipeUp() } else { calendar.swipeDown() }
+            XCTAssertNotEqual(month.label, originalMonth)
+            app.terminate()
+        }
+    }
+
+    @MainActor
+    func testLiveSchedule() {
         let app = XCUIApplication()
         app.launch()
         XCTAssertTrue(app.staticTexts["赛程"].waitForExistence(timeout: 10))
         let month = app.staticTexts["calendarMonth"]
-        XCTAssertTrue(month.waitForExistence(timeout: 20))
+        XCTAssertTrue(month.waitForExistence(timeout: 45))
         let originalMonth = month.label
         let calendar = app.scrollViews["calendarMonths"]
         XCTAssertTrue(calendar.exists)
-        calendar.swipeUp()
-        XCTAssertNotEqual(month.label, originalMonth)
-        app.buttons["calendarToday"].tap()
-        XCTAssertEqual(month.label, originalMonth)
-        calendar.swipeDown()
-        XCTAssertNotEqual(month.label, originalMonth)
-        app.buttons["calendarToday"].tap()
-        XCTAssertEqual(month.label, originalMonth)
-        app.buttons["calendarNext"].tap()
-        XCTAssertNotEqual(month.label, originalMonth)
+        func nextMonth() {
+            app.buttons["calendarNext"].tap()
+            let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label != %@", originalMonth), object: month)
+            XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 4), .completed)
+        }
+        nextMonth()
         app.buttons["calendarPrevious"].tap()
-        XCTAssertEqual(month.label, originalMonth)
-        app.buttons["calendarNext"].tap()
+        XCTAssertTrue(month.wait(for: \.label, toEqual: originalMonth, timeout: 4))
+        nextMonth()
         app.buttons["calendarToday"].tap()
-        XCTAssertEqual(month.label, originalMonth)
+        XCTAssertTrue(month.wait(for: \.label, toEqual: originalMonth, timeout: 4))
 
         let all = app.buttons["raceFilter.all"]
         let leetcode = app.buttons["raceFilter.leetcode"]
@@ -90,6 +103,7 @@ final class ContestReminderUITests: XCTestCase {
         XCTAssertFalse(app.buttons["raceFilter.acwing"].exists)
         stripEnd.press(forDuration: 0.05, thenDragTo: stripStart)
         XCTAssertTrue(app.buttons["raceFilter.cses"].isSelected)
+        XCTAssertTrue(app.descendants(matching: .any)["csesOfficialSchedule"].firstMatch.exists)
 
         let platformScreenshot = XCTAttachment(screenshot: app.screenshot())
         platformScreenshot.name = "Platform colors"
@@ -117,15 +131,21 @@ final class ContestReminderUITests: XCTestCase {
         calendarScreenshot.lifetime = .keepAlways
         add(calendarScreenshot)
         close.tap()
+    }
 
+    @MainActor
+    func testLocalReminderSettings() {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.staticTexts["calendarMonth"].waitForExistence(timeout: 45))
         app.buttons["reminderSettings"].tap()
-        XCTAssertTrue(app.switches["pushEnabled"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["remindersEnabled"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.switches["platform.leetcode"].exists)
         XCTAssertTrue(app.switches["platform.luogu"].exists)
         XCTAssertTrue(app.switches["platform.cses"].exists)
         XCTAssertFalse(app.switches["platform.acwing"].exists)
         XCTAssertTrue(app.descendants(matching: .any)["leadTime"].firstMatch.exists)
-        let enabled = app.switches["pushEnabled"]
+        let enabled = app.switches["remindersEnabled"]
         if enabled.value as? String == "0" {
             enabled.switches.firstMatch.tap()
         }
@@ -139,8 +159,9 @@ final class ContestReminderUITests: XCTestCase {
         }
         XCTAssertEqual(enabled.value as? String, "1")
         let status = app.staticTexts["reminderStatus"]
-        let pushUnavailable = NSPredicate(format: "label == %@", "服务器尚未启用推送")
-        let expectation = XCTNSPredicateExpectation(predicate: pushUnavailable, object: status)
+        XCTAssertFalse(app.staticTexts["服务器地址"].exists)
+        let scheduled = NSPredicate(format: "label BEGINSWITH %@", "已安排")
+        let expectation = XCTNSPredicateExpectation(predicate: scheduled, object: status)
         XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 10), .completed, status.label)
 
         let attachment = XCTAttachment(screenshot: app.screenshot())

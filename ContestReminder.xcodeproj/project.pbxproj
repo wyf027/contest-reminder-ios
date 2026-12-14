@@ -9,9 +9,13 @@
 /* Begin PBXBuildFile section */
 		079F1010085656753772D6A7 /* ReminderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C56B9A0DBF983BB10A79FEC7 /* ReminderModel.swift */; };
 		0E765FB26744FC821703D50D /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D91DA77940F4169BD5E059 /* ScheduleView.swift */; };
+		37A0A8307419F16469343032 /* NowCoderSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B7F8869B6AE588D0FD34C65 /* NowCoderSource.swift */; };
+		42B38B0AA0BC385900D9426E /* ScheduleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 343BAB4DACDC805F099BDF3C /* ScheduleStore.swift */; };
 		51A5045864BEEF2C8F1FF588 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C19D8A0A49D0F4F5F52AD654 /* Assets.xcassets */; };
 		58334C12A056FF05E2765228 /* ReminderSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2773DC8844F3B21698036D /* ReminderSettingsView.swift */; };
 		73A213BBF62B3DD869318C55 /* PlatformRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF4B1E4596C8D2F6C434227 /* PlatformRegistration.swift */; };
+		74F889BF9BF627CF1F45B1CC /* ContestSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126AB95D4652D429EB1BEA8B /* ContestSources.swift */; };
+		9476CC49378051A63B4E4FE4 /* LocalScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F3FD42DAF55DEE28597FD5A /* LocalScheduleTests.swift */; };
 		9EEE33FFCF1F5CC42E8AF786 /* ContestWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7638DE1306B94A3E03104E0C /* ContestWebView.swift */; };
 		D406F4C3EF6ACE67716DFA68 /* ContestReminderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D2627B5E4FF775C4CE0928 /* ContestReminderApp.swift */; };
 		DFC553CDFDFE223D51F51674 /* ContestAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41E9A43C59FB70C01945D21F /* ContestAPI.swift */; };
@@ -26,16 +30,28 @@
 			remoteGlobalIDString = FBD1956F5E7B76AE6C474A6D;
 			remoteInfo = ContestReminder;
 		};
+		90C1B214C50BFA9664DA79BA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3720EB27076E14ADB0C997A1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FBD1956F5E7B76AE6C474A6D;
+			remoteInfo = ContestReminder;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		0137AC7F38E5D7506C0F92F1 /* ContestReminderUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContestReminderUITests.swift; sourceTree = "<group>"; };
 		08D2627B5E4FF775C4CE0928 /* ContestReminderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContestReminderApp.swift; sourceTree = "<group>"; };
+		126AB95D4652D429EB1BEA8B /* ContestSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContestSources.swift; sourceTree = "<group>"; };
+		1F3FD42DAF55DEE28597FD5A /* LocalScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalScheduleTests.swift; sourceTree = "<group>"; };
 		2A4B9852F006C607F9338617 /* ContestReminderUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ContestReminderUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		343BAB4DACDC805F099BDF3C /* ScheduleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleStore.swift; sourceTree = "<group>"; };
 		41E9A43C59FB70C01945D21F /* ContestAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContestAPI.swift; sourceTree = "<group>"; };
 		43E15FFBA0C28AAB3A86DB8F /* ContestReminder.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ContestReminder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		64D91DA77940F4169BD5E059 /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleView.swift; sourceTree = "<group>"; };
 		7638DE1306B94A3E03104E0C /* ContestWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContestWebView.swift; sourceTree = "<group>"; };
+		9B7F8869B6AE588D0FD34C65 /* NowCoderSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowCoderSource.swift; sourceTree = "<group>"; };
+		BCF05C70C8793C611A405D40 /* ContestReminderTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ContestReminderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C19D8A0A49D0F4F5F52AD654 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C56B9A0DBF983BB10A79FEC7 /* ReminderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderModel.swift; sourceTree = "<group>"; };
 		D26044893825E80027F55FA7 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
@@ -48,6 +64,7 @@
 			isa = PBXGroup;
 			children = (
 				43E15FFBA0C28AAB3A86DB8F /* ContestReminder.app */,
+				BCF05C70C8793C611A405D40 /* ContestReminderTests.xctest */,
 				2A4B9852F006C607F9338617 /* ContestReminderUITests.xctest */,
 			);
 			name = Products;
@@ -59,10 +76,13 @@
 				C19D8A0A49D0F4F5F52AD654 /* Assets.xcassets */,
 				41E9A43C59FB70C01945D21F /* ContestAPI.swift */,
 				08D2627B5E4FF775C4CE0928 /* ContestReminderApp.swift */,
+				126AB95D4652D429EB1BEA8B /* ContestSources.swift */,
 				7638DE1306B94A3E03104E0C /* ContestWebView.swift */,
+				9B7F8869B6AE588D0FD34C65 /* NowCoderSource.swift */,
 				EDF4B1E4596C8D2F6C434227 /* PlatformRegistration.swift */,
 				C56B9A0DBF983BB10A79FEC7 /* ReminderModel.swift */,
 				DF2773DC8844F3B21698036D /* ReminderSettingsView.swift */,
+				343BAB4DACDC805F099BDF3C /* ScheduleStore.swift */,
 				64D91DA77940F4169BD5E059 /* ScheduleView.swift */,
 			);
 			path = App;
@@ -84,11 +104,20 @@
 			path = Configuration;
 			sourceTree = "<group>";
 		};
+		BDE170B525456A4439A0BC74 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				1F3FD42DAF55DEE28597FD5A /* LocalScheduleTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
 		E74F77112FA7CF6546D37553 = {
 			isa = PBXGroup;
 			children = (
 				67FB180633ED42D7B797DDD8 /* App */,
 				B0EE822A7E274684504FD254 /* Configuration */,
+				BDE170B525456A4439A0BC74 /* Tests */,
 				68B928C53FC8013774949DA9 /* UITests */,
 				3983511BBDD6F3CCBE60F443 /* Products */,
 			);
@@ -97,6 +126,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		5409E10CAF0FBD6C53EC9951 /* ContestReminderTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7C075D185FFE59C9B957F926 /* Build configuration list for PBXNativeTarget "ContestReminderTests" */;
+			buildPhases = (
+				DFDE37AA471A49D4358917E2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				53A917838000B6B9ED7E7CBB /* PBXTargetDependency */,
+			);
+			name = ContestReminderTests;
+			packageProductDependencies = (
+			);
+			productName = ContestReminderTests;
+			productReference = BCF05C70C8793C611A405D40 /* ContestReminderTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		CE07C9B6B8F82295CA1CE780 /* ContestReminderUITests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = E51EF926F93173B497AE8703 /* Build configuration list for PBXNativeTarget "ContestReminderUITests" */;
@@ -142,6 +189,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					5409E10CAF0FBD6C53EC9951 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					CE07C9B6B8F82295CA1CE780 = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -168,6 +219,7 @@
 			projectRoot = "";
 			targets = (
 				FBD1956F5E7B76AE6C474A6D /* ContestReminder */,
+				5409E10CAF0FBD6C53EC9951 /* ContestReminderTests */,
 				CE07C9B6B8F82295CA1CE780 /* ContestReminderUITests */,
 			);
 		};
@@ -191,10 +243,13 @@
 			files = (
 				DFC553CDFDFE223D51F51674 /* ContestAPI.swift in Sources */,
 				D406F4C3EF6ACE67716DFA68 /* ContestReminderApp.swift in Sources */,
+				74F889BF9BF627CF1F45B1CC /* ContestSources.swift in Sources */,
 				9EEE33FFCF1F5CC42E8AF786 /* ContestWebView.swift in Sources */,
+				37A0A8307419F16469343032 /* NowCoderSource.swift in Sources */,
 				73A213BBF62B3DD869318C55 /* PlatformRegistration.swift in Sources */,
 				079F1010085656753772D6A7 /* ReminderModel.swift in Sources */,
 				58334C12A056FF05E2765228 /* ReminderSettingsView.swift in Sources */,
+				42B38B0AA0BC385900D9426E /* ScheduleStore.swift in Sources */,
 				0E765FB26744FC821703D50D /* ScheduleView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -207,9 +262,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DFDE37AA471A49D4358917E2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9476CC49378051A63B4E4FE4 /* LocalScheduleTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		53A917838000B6B9ED7E7CBB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FBD1956F5E7B76AE6C474A6D /* ContestReminder */;
+			targetProxy = 90C1B214C50BFA9664DA79BA /* PBXContainerItemProxy */;
+		};
 		557E05E48C141473BFB2CC06 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = FBD1956F5E7B76AE6C474A6D /* ContestReminder */;
@@ -253,7 +321,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -289,9 +357,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D26044893825E80027F55FA7 /* App.xcconfig */;
 			buildSettings = {
-				APNS_ENVIRONMENT = production;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Configuration/ContestReminder.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Configuration/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -308,9 +374,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D26044893825E80027F55FA7 /* App.xcconfig */;
 			buildSettings = {
-				APNS_ENVIRONMENT = development;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Configuration/ContestReminder.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Configuration/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -375,7 +439,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -400,6 +464,23 @@
 			};
 			name = Release;
 		};
+		A04FBF2F18AAFE929206A849 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wyf.contestreminder.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ContestReminder.app/ContestReminder";
+			};
+			name = Release;
+		};
 		B93D112FF3AC67F10EECF6A1 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -416,6 +497,23 @@
 				TEST_TARGET_NAME = ContestReminder;
 			};
 			name = Release;
+		};
+		C9A61AA15C427C47D55B0A8D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.wyf.contestreminder.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ContestReminder.app/ContestReminder";
+			};
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
@@ -434,6 +532,15 @@
 			buildConfigurations = (
 				60935C5DDB61972B4CA532E6 /* Debug */,
 				3A76BFC6C01CE36DB14EDA38 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7C075D185FFE59C9B957F926 /* Build configuration list for PBXNativeTarget "ContestReminderTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C9A61AA15C427C47D55B0A8D /* Debug */,
+				A04FBF2F18AAFE929206A849 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

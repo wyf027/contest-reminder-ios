@@ -111,9 +111,7 @@ struct ScheduleView: View {
             VStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 22) {
                     header
-                    if model.endpoint != nil {
-                        filters
-                    }
+                    filters
                 }
                 .padding(.horizontal, 22)
                 .padding(.top, 18)
@@ -121,7 +119,7 @@ struct ScheduleView: View {
                 .frame(maxWidth: 660)
                 .frame(maxWidth: .infinity)
 
-                if model.endpoint != nil, model.feed != nil {
+                if model.feed != nil {
                     schedulePager
                 } else {
                     ScrollView { initialSchedule }
@@ -162,11 +160,9 @@ struct ScheduleView: View {
     @ViewBuilder
     private var initialSchedule: some View {
         Group {
-            if model.endpoint == nil {
-                emptyState("设置服务器", symbol: "server.rack", action: "填写地址") { showSettings = true }
-            } else if model.isRefreshing {
+            if model.isRefreshing || !model.scheduleError {
                 ProgressView().frame(maxWidth: .infinity, minHeight: 140)
-            } else if model.scheduleError {
+            } else {
                 emptyState("赛程加载失败", symbol: "wifi.slash", action: "重试") {
                     Task { await model.refresh() }
                 }
@@ -280,6 +276,7 @@ struct ScheduleView: View {
                         .frame(maxWidth: 660)
                         .frame(maxWidth: .infinity)
                 }
+                .defaultScrollAnchor(.top)
                 .refreshable { await model.refresh() }
                 .accessibilityHidden(page != selectedPage)
                 .tag(page)
@@ -296,6 +293,7 @@ struct ScheduleView: View {
             status(for: platform)
             if platform == .cses {
                 Link("查看 CSES 官方赛程", destination: URL(string: "https://cses.fi/contests/")!)
+                    .accessibilityIdentifier("csesOfficialSchedule")
             } else if let platform {
                 registrationAccount(for: platform)
             }
@@ -352,7 +350,7 @@ struct ScheduleView: View {
             if dates.isEmpty {
                 emptySchedule("这段时间暂无比赛")
             } else {
-                LazyVStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 14) {
                     ForEach(dates, id: \.self) { date in
                         VStack(alignment: .leading, spacing: 8) {
                             Text(agendaDateTitle(date, relativeTo: today))

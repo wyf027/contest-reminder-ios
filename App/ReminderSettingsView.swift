@@ -4,7 +4,6 @@ struct ReminderSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     let model: ReminderModel
-    @State private var showServer = false
 
     var body: some View {
         NavigationStack {
@@ -14,13 +13,14 @@ struct ReminderSettingsView: View {
                         get: { model.preferences.enabled },
                         set: { enabled in Task { await model.setEnabled(enabled) } }
                     ))
-                    .accessibilityIdentifier("pushEnabled")
+                    .accessibilityIdentifier("remindersEnabled")
 
                     Picker("提前提醒", selection: Binding(
                         get: { model.preferences.leadMinutes },
                         set: { model.setLeadMinutes($0) }
                     )) {
                         ForEach([5, 15, 30, 60], id: \.self) { Text("\($0) 分钟").tag($0) }
+                        Text("24 小时").tag(ReminderPreferences.dayAheadMinutes)
                     }
                     .accessibilityIdentifier("leadTime")
                 } footer: {
@@ -34,7 +34,7 @@ struct ReminderSettingsView: View {
                     }
                 }
 
-                Section("订阅平台") {
+                Section {
                     ForEach(Platform.allCases) { platform in
                         Toggle(isOn: Binding(
                             get: { model.preferences.platforms.contains(platform) },
@@ -45,30 +45,15 @@ struct ReminderSettingsView: View {
                         }
                         .accessibilityIdentifier("platform." + platform.rawValue)
                     }
-                }
-
-                Section {
-                    Button {
-                        showServer = true
-                    } label: {
-                        HStack {
-                            Text("服务器地址")
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Text(model.endpoint?.host ?? "未设置")
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                            Image(systemName: "chevron.right")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.tertiary)
-                        }
-                    }
+                } header: {
+                    Text("订阅平台")
+                } footer: {
+                    Text("提醒由本机发送。打开 App 或下拉刷新可更新赛程，后台刷新时间由系统决定。")
                 }
             }
             .navigationTitle("提醒")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("完成") { dismiss() } }
-            .sheet(isPresented: $showServer) { ServerSettingsView(model: model) }
         }
         .tint(greenAccent)
     }
@@ -86,54 +71,5 @@ private struct PlatformToggleLabel: LabelStyle {
                 .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
             configuration.title
         }
-    }
-}
-
-private struct ServerSettingsView: View {
-    @Environment(\.dismiss) private var dismiss
-    let model: ReminderModel
-    @State private var address = ""
-    @State private var errorMessage: String?
-    @State private var saving = false
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    TextField("https://", text: $address)
-                        .keyboardType(.URL)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .accessibilityLabel("服务器地址")
-                } footer: {
-                    if let errorMessage { Text(errorMessage).foregroundStyle(.red) }
-                }
-            }
-            .navigationTitle("服务器地址")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("取消") { dismiss() }.disabled(saving)
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("保存") {
-                        saving = true
-                        Task {
-                            defer { saving = false }
-                            do {
-                                try await model.setEndpoint(address)
-                                dismiss()
-                            } catch {
-                                errorMessage = error.localizedDescription
-                            }
-                        }
-                    }
-                    .disabled(saving || address.isEmpty)
-                }
-            }
-            .onAppear { address = model.endpoint?.absoluteString ?? "" }
-            .interactiveDismissDisabled(saving)
-        }
-        .presentationDetents([.medium, .large])
     }
 }

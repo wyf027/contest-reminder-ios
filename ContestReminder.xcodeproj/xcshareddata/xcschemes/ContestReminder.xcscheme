@@ -29,6 +29,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "5409E10CAF0FBD6C53EC9951"
+               BuildableName = "ContestReminderTests.xctest"
+               BlueprintName = "ContestReminderTests"
+               ReferencedContainer = "container:ContestReminder.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "CE07C9B6B8F82295CA1CE780"
                BuildableName = "ContestReminderUITests.xctest"
                BlueprintName = "ContestReminderUITests"
@@ -53,6 +67,17 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "5409E10CAF0FBD6C53EC9951"
+               BuildableName = "ContestReminderTests.xctest"
+               BlueprintName = "ContestReminderTests"
+               ReferencedContainer = "container:ContestReminder.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
          <TestableReference
             skipped = "NO"
             parallelizable = "NO">
